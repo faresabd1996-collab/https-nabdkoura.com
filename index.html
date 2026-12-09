@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1526">
+  <meta name="description" content="تابع مباريات كرة القدم ونتائجها، وتوقع النتائج واجمع النقاط.">
+  <link rel="canonical" href="https://www.nabdkoora.com/">
+  <meta property="og:url" content="https://www.nabdkoora.com/">
+  <title>نبض الملاعب | كل الحكاية في ملعب واحد</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="football.css">
+  <script src="scrept.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="نبض الملاعب - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">ن</span>
+        <span>نبض الملاعب<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a class="nav-link active" href="#home">الرئيسية</a>
+        <a class="nav-link" href="#matches">المباريات</a>
+        <a class="nav-link" href="#news">الأخبار</a>
+        <a class="nav-link" href="#live-events">الأهداف</a>
+        <a class="nav-link" href="#prediction-challenge">التوقعات</a>
+        <button class="nav-menu-toggle" id="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="فتح قائمة الموقع">
+          <span aria-hidden="true">☰</span>
+          <span class="menu-toggle-label">القائمة</span>
+        </button>
+      </nav>
+      <div class="header-actions">
+        <form class="search-form" id="search-form" role="search">
+          <label class="sr-only" for="match-search">ابحث عن فريق أو دوري</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="match-search" type="search" placeholder="ابحث عن فريق..." autocomplete="off">
+        </form>
+        <button class="theme-button" id="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح" title="تغيير المظهر">
+          <span aria-hidden="true">☼</span>
+        </button>
+      </div>
+    </div>
+    <div class="site-menu" id="site-menu" hidden>
+      <div class="site-menu-header">
+        <div>
+          <span class="section-kicker"><span></span> استكشف نبض الملاعب</span>
+          <h2>كل أقسام الموقع</h2>
+        </div>
+        <button class="site-menu-close" id="site-menu-close" type="button" aria-label="إغلاق القائمة">×</button>
+      </div>
+      <div class="site-menu-content">
+        <nav class="site-menu-links" aria-label="أقسام الموقع">
+          <a href="#home" data-menu-close>الرئيسية</a>
+          <a href="#matches" data-menu-close>المباريات والبطولات</a>
+          <button type="button" data-menu-live>المباريات المباشرة</button>
+          <button type="button" data-menu-favorites>المباريات المفضلة</button>
+          <button type="button" data-menu-team-favorites>الفرق التي أتابعها</button>
+          <a href="#news" data-menu-close>الأخبار</a>
+          <a href="#live-events" data-menu-close>الأهداف والأحداث</a>
+          <a href="#prediction-challenge" data-menu-close>توقع النتائج</a>
+        </nav>
+        <section class="site-menu-sports" aria-labelledby="site-menu-sports-title">
+          <h3 id="site-menu-sports-title">الرياضات</h3>
+          <a class="site-menu-sport selected" href="#matches" data-menu-close>
+            <span aria-hidden="true">⚽</span> كرة القدم <span class="sport-availability">متاحة</span>
+          </a>
+          <p>رياضات أخرى غير متاحة حاليًا.</p>
+        </section>
+      </div>
+      <section class="site-menu-country-section" aria-labelledby="site-menu-countries-title">
+        <h3 id="site-menu-countries-title">البلدان والبطولات</h3>
+        <p>اختر بلدًا أو فئة لتصفية المباريات، أو افتح القائمة لعرض بطولاتها.</p>
+        <div class="site-menu-country-list" id="site-menu-country-list"></div>
+      </section>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="intro-section">
+      <div class="container">
+        <div class="intro-line">
+          <span class="eyebrow"><span class="eyebrow-ball" aria-hidden="true">●</span> نبض المستطيل الأخضر</span>
+          <span class="updated-at">تحديث الصفحة: <time id="today-date"></time></span>
+        </div>
+        <div class="ticker" aria-label="أحدث النتائج">
+          <span class="ticker-label"><span class="ticker-dot"></span> تحديث مباشر</span>
+          <div class="ticker-items" id="live-ticker" aria-live="polite">
+            <span>جارٍ تحميل النتائج الحالية...</span>
+          </div>
+          <a class="ticker-more" href="#matches">كل النتائج <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container matches-section" id="matches" aria-labelledby="matches-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker"><span></span> لا تفوّت الموعد</span>
+          <h2 id="matches-title">المباريات <span>والنتائج</span></h2>
+        </div>
+        <span class="section-note" id="update-status">جارٍ الاتصال بمصدر النتائج...</span>
+      </div>
+      <div class="match-day-bar">
+        <div class="date-picker" id="date-picker" role="group" aria-label="اختر يوم المباريات"></div>
+        <label class="calendar-button" title="اختر تاريخًا">
+          <span aria-hidden="true">▦</span>
+          <input id="custom-date" type="date" aria-label="اختر تاريخ المباريات">
+        </label>
+      </div>
+      <div class="results-toolbar">
+        <div class="match-view-controls" role="group" aria-label="تصفية حسب حالة المباراة">
+          <button class="view-button selected" type="button" data-match-view="all" aria-pressed="true">
+            الكل <span class="view-count" id="all-count">0</span>
+          </button>
+          <button class="view-button" type="button" data-match-view="live" aria-pressed="false">
+            مباشرة <span class="view-count" id="live-count">0</span>
+          </button>
+        </div>
+        <div class="favorite-controls">
+          <button class="favorites-toggle" id="favorites-toggle" type="button" aria-pressed="false">
+            <span aria-hidden="true">☆</span> المباريات المفضلة <span class="view-count" id="favorites-count">0</span>
+          </button>
+          <button class="favorites-toggle teams-following-toggle" id="teams-following-toggle" type="button" aria-pressed="false">
+            <span aria-hidden="true">☆</span> الفرق المتابعة <span class="view-count" id="team-favorite-count">0</span>
+          </button>
+        </div>
+        <span class="favorites-message" id="favorites-message" aria-live="polite"></span>
+      </div>
+      <div class="match-filter-bar">
+        <label for="league-filter">اختر الدوري أو البطولة</label>
+        <select id="league-filter" aria-label="اختر الدوري أو البطولة">
+          <option value="all">كل البطولات</option>
+        </select>
+        <button class="competition-standings-button" id="standings-open-button" type="button" aria-expanded="false" hidden>الترتيب</button>
+        <div class="country-filter-status" id="country-filter-status" hidden>
+          <span>المحدد: <strong id="selected-country-name"></strong></span>
+          <button id="clear-country-filter" type="button">إلغاء</button>
+        </div>
+      </div>
+      <section class="standings-viewer" id="standings-viewer" aria-labelledby="standings-viewer-title" hidden>
+        <header>
+          <h3 id="standings-viewer-title"></h3>
+          <button type="button" id="standings-viewer-close" aria-label="إغلاق جدول الترتيب">×</button>
+        </header>
+        <div id="standings-viewer-content" aria-live="polite"></div>
+      </section>
+      <div class="matches-grid" id="matches-list" aria-live="polite"></div>
+      <p class="empty-state" id="empty-matches" hidden>لا توجد مباريات لهذه البطولة الآن، أو لا توجد نتائج تطابق بحثك.</p>
+      <p class="demo-note">النتائج من ESPN وتتحدث تلقائيًا كل دقيقة. سرعة التحديث وتغطية المسابقات تعتمد على المصدر.</p>
+      <div class="goal-feed-section" id="live-events">
+        <div class="section-heading compact-heading">
+          <div>
+            <span class="section-kicker"><span></span> متابعة الملعب</span>
+            <h2>الأهداف <span>والأحداث</span></h2>
+          </div>
+          <span class="section-note" id="goal-feed-status">بانتظار بيانات المباريات</span>
+        </div>
+        <div class="goal-feed" id="goal-feed" aria-live="polite">
+          <p class="empty-state">جارٍ تحميل أحداث المباريات...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container prediction-challenge" id="prediction-challenge" aria-labelledby="prediction-title">
+      <div class="challenge-copy">
+        <span class="section-kicker"><span></span> تحدّي كورة</span>
+        <h2 id="prediction-title">توقّع النتيجة<br><span>واجمع النقاط</span></h2>
+        <p>اختر توقعك قبل صافرة البداية. تكسب 3 نقاط للنتيجة الدقيقة، أو نقطة لتوقع الفائز أو التعادل.</p>
+      </div>
+      <div class="challenge-scoreboard">
+        <div class="challenge-stat">
+          <strong id="prediction-points">0</strong>
+          <span>نقاط هذا اليوم</span>
+        </div>
+        <div class="challenge-stat">
+          <strong id="prediction-count">0</strong>
+          <span>توقعات هذا اليوم</span>
+        </div>
+        <p class="challenge-feedback" id="prediction-feedback" aria-live="polite">توقعاتك تحفظ على هذا الجهاز فقط.</p>
+      </div>
+    </section>
+
+    <section class="container hero-section" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="section-kicker"><span></span> الكرة كما تحبها</span>
+        <h1 id="hero-title">كل الحكاية<br>في <span>ملعب واحد.</span></h1>
+        <p>أخبار، نتائج، ومواعيد المباريات — تابع تفاصيل اللعبة التي تجمعنا، لحظة بلحظة.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#matches">اكتشف المباريات <span aria-hidden="true">←</span></a>
+          <a class="text-link" href="#news">آخر الأخبار <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-footnote"><span class="footnote-line"></span> شغفك يبدأ من هنا</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="ملعب كرة قدم مضاء ليلًا" fetchpriority="high">
+        <div class="hero-shade"></div>
+        <div class="hero-image-caption">
+          <span class="caption-tag">مجلة كورة</span>
+          <p>هنا تبدأ<br>الحكاية.</p>
+          <span class="caption-subtitle">مساحة لكل مشجع، ولكل لحظة لا تُنسى.</span>
+        </div>
+        <span class="hero-number" aria-hidden="true">90'</span>
+        <span class="hero-stamp" aria-hidden="true">كرة<br>وشغف</span>
+      </div>
+    </section>
+
+    <section class="container lower-grid">
+      <div class="news-column" id="news">
+        <div class="section-heading compact-heading">
+          <div>
+            <span class="section-kicker"><span></span> من قلب الحدث</span>
+            <h2>آخر <span>الأخبار</span></h2>
+          </div>
+          <span class="news-heading-actions">
+            <span class="section-note" id="news-status">جارٍ جلب الأخبار...</span>
+            <a class="text-link" href="#news">كل الأخبار <span aria-hidden="true">←</span></a>
+          </span>
+        </div>
+        <div class="match-filters news-filters" role="group" aria-label="تصفية الأخبار حسب النوع">
+          <button class="filter-button selected" type="button" data-news-filter="all" aria-pressed="true">كل الأخبار</button>
+          <button class="filter-button" type="button" data-news-filter="women" aria-pressed="false">كرة القدم النسائية</button>
+          <button class="filter-button" type="button" data-news-filter="men" aria-pressed="false">دوريات الرجال</button>
+        </div>
+        <div class="news-grid" id="news-list"><p class="empty-state">جارٍ تحميل آخر الأخبار...</p></div>
+        <button class="filter-button news-load-more" id="news-load-more" type="button" hidden>عرض المزيد</button>
+      </div>
+      <aside class="standings-card coverage-card">
+        <div class="standings-heading">
+          <div>
+            <span class="section-kicker"><span></span> مصادر البيانات</span>
+            <h2>تغطية <span>المباريات</span></h2>
+          </div>
+          <span class="league-badge">ESPN</span>
+        </div>
+        <p>أكثر من 25 دوريًا للرجال، إضافةً إلى خمس مسابقات نسائية من أوروبا والولايات المتحدة، وبطولتي دوري الأبطال والدوري الأوروبي.</p>
+        <p>تُجمع الأخبار المتاحة من المسابقات المدعومة، مع تصفية خاصة لأخبار كرة القدم النسائية.</p>
+        <p>تُحدَّث النتائج تلقائيًا كل دقيقة، وتُراجع أحداث المباريات الجارية كل 30 ثانية.</p>
+        <p>تصفح الترتيب والتشكيلات والمواجهات والإحصاءات التي يوفرها المصدر، وتابع فرقك المفضلة.</p>
+        <p>عناوين الأخبار تظهر بلغة المصدر. التغطية قد تتأخر أو لا تشمل بعض الدوريات.</p>
+        <a class="source-link" href="https://www.espn.com/soccer/" target="_blank" rel="noopener noreferrer">المصدر: ESPN <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+
+    <section class="container quote-banner" aria-label="عن كرة القدم">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p>تسعون دقيقة... وقد تصنع ذكرى تدوم العمر كله.</p>
+      <span class="quote-credit">— حكاية كل مشجع</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">ن</span><span>نبض الملاعب<span class="brand-dot">.</span></span></a>
+      <p>ملعبك العربي لكل ما تحب في كرة القدم.</p>
+      <a href="#home" class="back-to-top">إلى الأعلى ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
